@@ -18,6 +18,12 @@ In [Vercel's project importer](https://vercel.com/new), select `Aditya-bachhav/c
 
 The demo asks search engines to skip indexing. For a private presentation, configure [Deployment Protection](https://vercel.com/docs/deployment-protection) for the URLs being shared and check access in a signed-out browser. Repository visibility is managed separately on GitHub.
 
+## Link previews
+
+`index.html` includes static Open Graph and X card tags for `https://caveao.vercel.app/`. If the production domain changes, update the canonical, page and image URLs together. Link previews require public access to the page and images.
+
+The 1200 × 630 JPEG in `public/share` keeps both the unit and logo inside a centered square. The X card uses a separate 1200 × 600 design. When changing either image, use a new filename and update the matching URLs in the HTML to avoid stale image caches.
+
 ## Present
 
 Run `npm ci` and `npm run dev` to open [the local preview](http://localhost:5173/). For a standalone copy, run `npm run offline`, then open `CAVE-offline.html` from the parent folder in Chrome or Edge. It contains the app, images and fonts. External contact, map, policy and social links still need their respective services.

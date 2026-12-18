@@ -4,7 +4,11 @@ const folder = ".offline-dist";
 const read = (path) => readFileSync(join(folder, path), "utf8");
 const data = (path) =>
   "data:" +
-  (path.endsWith("woff2") ? "font/woff2" : "image/webp") +
+  (path.endsWith("woff2")
+    ? "font/woff2"
+    : path.endsWith(".png")
+      ? "image/png"
+      : "image/webp") +
   ";base64," +
   readFileSync(join(folder, path)).toString("base64");
 const images = Object.fromEntries(
@@ -14,7 +18,7 @@ const images = Object.fromEntries(
 );
 const html = read("index.html")
   .replace(/<link\s+rel="preload"[^>]*>/g, "")
-  .replace("/images/symbol.webp", () => images.symbol)
+  .replaceAll("/share/cave-icon.png", data("share/cave-icon.png"))
   .replace(
     /<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/,
     (_, file) =>
